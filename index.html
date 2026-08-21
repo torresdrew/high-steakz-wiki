@@ -1,0 +1,732 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="High Steakz guild policies and Midnight Season 2 raid wiki">
+  <title>High Steakz — Policy & Season 2 Wiki</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #11131a;
+      --panel: #181b24;
+      --panel-2: #202430;
+      --text: #e8eaf0;
+      --muted: #a9afbf;
+      --accent: #f0a54a;
+      --accent-soft: rgba(240, 165, 74, .14);
+      --link: #86b7ff;
+      --border: #303647;
+      --danger: #ff8c8c;
+      --radius: 12px;
+      --sidebar: 270px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: radial-gradient(circle at 80% -10%, #2b2130 0, transparent 34rem), var(--bg);
+      color: var(--text);
+      font: 16px/1.65 Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    a { color: var(--link); text-underline-offset: 3px; }
+    a:hover { color: #b6d3ff; }
+    .layout { display: grid; grid-template-columns: var(--sidebar) minmax(0, 1fr); min-height: 100vh; }
+    aside {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+      padding: 24px 18px;
+      background: rgba(24, 27, 36, .94);
+      border-right: 1px solid var(--border);
+      backdrop-filter: blur(14px);
+    }
+    .brand { margin: 0 0 4px; color: var(--accent); font-size: 1.1rem; letter-spacing: .02em; }
+    .subtitle { margin: 0 0 20px; color: var(--muted); font-size: .82rem; }
+    #search {
+      width: 100%;
+      margin-bottom: 18px;
+      padding: 10px 12px;
+      color: var(--text);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      outline: none;
+    }
+    #search:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+    nav { display: grid; gap: 4px; }
+    nav a {
+      padding: 9px 11px;
+      border-radius: 7px;
+      color: var(--muted);
+      text-decoration: none;
+      font-size: .92rem;
+    }
+    nav a:hover, nav a.active { color: var(--text); background: var(--accent-soft); }
+    nav a.active { box-shadow: inset 3px 0 var(--accent); }
+    main { width: min(100%, 1050px); padding: 48px 52px 100px; }
+    .wiki-section {
+      margin-bottom: 52px;
+      padding: 36px 40px;
+      background: linear-gradient(180deg, rgba(32, 36, 48, .92), rgba(24, 27, 36, .92));
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: 0 18px 45px rgba(0, 0, 0, .2);
+      scroll-margin-top: 24px;
+    }
+    .wiki-section[hidden] { display: none; }
+    h1, h2, h3, h4 { line-height: 1.25; color: #fff; scroll-margin-top: 24px; }
+    h1 { margin-top: 0; font-size: clamp(1.8rem, 4vw, 2.5rem); }
+    h2 { margin-top: 2.2rem; padding-bottom: .35rem; border-bottom: 1px solid var(--border); font-size: 1.45rem; }
+    h3 { margin-top: 1.7rem; font-size: 1.15rem; }
+    p, li { max-width: 80ch; }
+    blockquote {
+      margin: 1.25rem 0;
+      padding: 12px 18px;
+      border-left: 4px solid var(--accent);
+      background: var(--accent-soft);
+      color: #f4ddc0;
+    }
+    code { padding: .18em .38em; border-radius: 5px; background: #0e1016; color: #ffd09a; }
+    table { width: 100%; margin: 1.25rem 0; border-collapse: collapse; font-size: .93rem; }
+    th, td { padding: 11px 12px; border: 1px solid var(--border); text-align: left; vertical-align: top; }
+    th { background: var(--accent-soft); color: #fff; }
+    tr:nth-child(even) td { background: rgba(255, 255, 255, .018); }
+    hr { border: 0; border-top: 1px solid var(--border); }
+    .source-link { margin-top: 2.5rem; padding-top: 1rem; border-top: 1px dashed var(--border); font-size: .85rem; }
+    .source-link a { color: var(--muted); }
+    #empty { display: none; color: var(--muted); padding: 40px; }
+    @media (max-width: 820px) {
+      .layout { display: block; }
+      aside { position: relative; width: 100%; height: auto; border-right: 0; border-bottom: 1px solid var(--border); }
+      nav { grid-template-columns: repeat(auto-fit, minmax(155px, 1fr)); }
+      main { padding: 24px 14px 70px; }
+      .wiki-section { padding: 24px 20px; }
+      table { display: block; overflow-x: auto; }
+    }
+    @media print {
+      aside { display: none; }
+      .layout { display: block; }
+      main { width: 100%; padding: 0; }
+      .wiki-section { break-before: page; box-shadow: none; border: 0; }
+      body { background: white; color: black; }
+      h1, h2, h3, h4 { color: black; }
+      a { color: #0645ad; }
+    }
+  </style>
+</head>
+<body>
+  <div class="layout">
+    <aside>
+      <p class="brand">High Steakz</p>
+      <p class="subtitle">Policy & Midnight Season 2 Wiki</p>
+      <label for="search" class="subtitle">Search this archive</label>
+      <input id="search" type="search" placeholder="Policy, boss, bonus roll…" autocomplete="off">
+      <nav aria-label="Wiki sections"><a href="#overview" data-section="overview">Overview</a>
+<a href="#seasonal-raider-system" data-section="seasonal-raider-system">Seasonal Raider System</a>
+<a href="#raider-expectations" data-section="raider-expectations">Raider Expectations</a>
+<a href="#loot-policy" data-section="loot-policy">Loot Policy</a>
+<a href="#gearing-plan" data-section="gearing-plan">Season 2 Gearing Plan</a>
+<a href="#resources" data-section="resources">Season 2 Resources</a>
+<a href="#bosses" data-section="bosses">Venomous Abyss Bosses</a></nav>
+    </aside>
+    <main>
+      <p id="empty">No sections match your search.</p>
+      <section id="overview" class="wiki-section" data-title="Overview">
+      <h1 id="high-steakz-policy-midnight-season-2-wiki">High Steakz Policy &amp; Midnight Season 2 Wiki</h1>
+<p><a href="https://torresdrew.github.io/high-steakz-wiki/" target="_blank" rel="noopener noreferrer">View the published wiki</a></p>
+<blockquote>
+<p>Archived from the High Steakz Discord on <strong>August 18, 2026</strong>. Discord remains the authority when this archive conflicts with a newer announcement.</p>
+</blockquote>
+<p>This wiki focuses on durable guild policy and Midnight Season 2 preparation. Casual chat, memes, automated news feeds, and unrelated channels are intentionally excluded.</p>
+<h2 id="start-here">Start here</h2>
+<ul>
+<li><a href="#seasonal-raider-system">Seasonal Raider system</a> — tiers, self-reviews, promotion, discipline, and leadership discretion.</li>
+<li><a href="#raider-expectations">Raider expectations</a> — attendance, benching, preparation, performance, communication, and evaluation.</li>
+<li><a href="#loot-policy">Loot policy</a> — eligibility, priority, rolls, council rules, BOEs, and consumables.</li>
+<li><a href="#gearing-plan">Season 2 gearing plan</a> — vault, bonus-roll, crest, crafting, and weekly milestones.</li>
+<li><a href="#resources">Season 2 resource library</a> — guild VODs, spreadsheets, PTR logs, guides, and external tools.</li>
+<li><a href="#bosses">Venomous Abyss boss index</a> — wipe conditions, planners, and role-specific VODs by boss.</li>
+</ul>
+<h2 id="immediate-season-2-checklist">Immediate Season 2 checklist</h2>
+<p>At the archive date, Season 2 Week 1 is <strong>August 18–24, 2026</strong>.</p>
+<ul>
+<li>Complete required Mythic+ keys on both Main and Split characters.</li>
+<li>Keep weekly WoWAudit sims current at least one hour before Tuesday raid.</li>
+<li>Arrive 15 minutes early with gear, consumables, addons, talents, videos, and boss-channel preparation complete.</li>
+<li>Fill the vault deliberately; the guild's gearing plan assumes three vault slots.</li>
+<li>Choose between the Week 1 short-term weapon craft and the long-term bracer embellishment path after checking current class guidance.</li>
+<li>Cowhands: first self-review is expected by <strong>August 31, 2026</strong>.</li>
+<li>Save a bonus roll for the guild's Mythic Coiled Altar kill week.</li>
+</ul>
+<h2 id="scope-and-freshness">Scope and freshness</h2>
+<ul>
+<li>Policy content includes messages edited through August 17, 2026.</li>
+<li>Season-specific numbers and class recommendations are volatile. Several Discord posts explicitly say to verify against current class Discord guidance.</li>
+<li>The old pre-season embellishment advice was marked as expiring August 11 and is preserved only as historical context.</li>
+<li>Boss pages record what was visible in the channel. Sparse or empty channels are labeled as such.</li>
+</ul>
+<h2 id="discord-source-map">Discord source map</h2>
+<ul>
+<li><a href="https://discord.com/channels/1329797944588894218/1528894634820894852" target="_blank" rel="noopener noreferrer">Seasonal model</a></li>
+<li><a href="https://discord.com/channels/1329797944588894218/1329797946547376220" target="_blank" rel="noopener noreferrer">Weekday team info</a></li>
+<li><a href="https://discord.com/channels/1329797944588894218/1444223033773523039" target="_blank" rel="noopener noreferrer">Weekend team info</a></li>
+<li><a href="https://discord.com/channels/1329797944588894218/1329797946069352456" target="_blank" rel="noopener noreferrer">Raider expectations</a></li>
+<li><a href="https://discord.com/channels/1329797944588894218/1329797947050823742" target="_blank" rel="noopener noreferrer">Guild loot policy</a></li>
+<li><a href="https://discord.com/channels/1329797944588894218/1517744769462177952" target="_blank" rel="noopener noreferrer">Season 2 raid resources</a></li>
+<li><a href="https://discord.com/channels/1329797944588894218/1517745057749274674" target="_blank" rel="noopener noreferrer">Season 2 PTR testing</a></li>
+</ul>
+      <p class="source-link"><a href="README.md">View source Markdown</a></p>
+    </section>
+<section id="seasonal-raider-system" class="wiki-section" data-title="Seasonal Raider System">
+      <h1 id="seasonal-raider-progression-system">Seasonal Raider Progression System</h1>
+<p>Source: <a href="https://discord.com/channels/1329797944588894218/1528894634820894852" target="_blank" rel="noopener noreferrer">#seasonal-model</a>, introduced July 20, 2026 for Midnight Season 2 onward.</p>
+<h2 id="core-philosophy">Core philosophy</h2>
+<p>High Steakz replaced the short traditional trial with a multi-season progression system. Every progression recruit starts as a raider at a defined level of trust. Advancement is intended to reward preparation, reliability, improvement, teamwork, leadership, and long-term guild investment—not merely time served or checklist completion.</p>
+<p>The ownership loop is:</p>
+<p><code>Players prepare → players document → players request advancement → officers verify and vote</code></p>
+<p>Every Seasonal Raider receives a private Raider Thread shared with the player, leadership, and designated helpers. It is the canonical record for self-reviews, strategy preparation, coaching, goals, feedback, promotion evidence, and accomplishments.</p>
+<h2 id="the-four-tiers">The four tiers</h2>
+<table>
+<thead>
+<tr>
+<th>Tier</th>
+<th>Meaning</th>
+<th>Self-review cadence during Mythic progression</th>
+<th>Selected privileges</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Cowhand</strong></td>
+<td>Apprentice Raider; every new progression raider starts here</td>
+<td>One Log or VOD review every two weeks</td>
+<td>CE eligibility, Raider Thread, resource/boss channels, 750g daily repairs, 10 FFA withdrawals/day, 3 raid-consumable and 2 raid-material withdrawals/raid day</td>
+</tr>
+<tr>
+<td><strong>Wrangler</strong></td>
+<td>Established Raider demonstrating independence</td>
+<td>One review each month</td>
+<td>All Cowhand benefits; guaranteed CE completion on Main; roster/loot priority over Cowhand; alt bank/repair benefits; split flexibility</td>
+</tr>
+<tr>
+<td><strong>Drive Boss</strong></td>
+<td>Veteran Raider who leads by example</td>
+<td>One review on any first-four Mythic boss and one on each final-two boss</td>
+<td>Priority over Wrangler; mount priority; officer/raid-prep chat; team Raider Threads; limited management resources; raid assist; 1,500g repairs/day; broader bank and split privileges</td>
+</tr>
+<tr>
+<td><strong>Foreman</strong></td>
+<td>Officer/leadership role serving the guild</td>
+<td>No required thread self-review</td>
+<td>Highest roster/loot/mount priority; voting and moderation; full management resources; officer thread; 5,000g repairs or withdrawal/day; broad bank and split freedom</td>
+</tr>
+</tbody>
+</table>
+<h3 id="cowhand-baseline">Cowhand baseline</h3>
+<ul>
+<li>Progress with the guild for the full season through Cutting Edge and two reclears.</li>
+<li>Meet attendance and weekly-key requirements.</li>
+<li>Participate in at least one mandatory PTR weekend day per season.</li>
+<li>Maintain a Main and Split for the full season.</li>
+<li>DPS: mirror class/role split.</li>
+<li>Tank/healer: split uses a different specialization from the primary raid spec.</li>
+<li>Arrive prepared with consumables, addons, encounter knowledge, required videos, and guild raid plans reviewed.</li>
+<li>Attend Class Time when scheduled.</li>
+<li>Be coachable, reliable, positive, and proactive about absences.</li>
+<li>Maintain the Raider Thread.</li>
+</ul>
+<p>Higher tiers inherit lower-tier maintenance requirements unless specifically relaxed.</p>
+<h2 id="promotion">Promotion</h2>
+<h3 id="cowhand-wrangler">Cowhand → Wrangler</h3>
+<p>Minimum eligibility:</p>
+<ul>
+<li>One full guild season, including CE and two post-CE reclears.</li>
+<li>Good standing and completion of Cowhand maintenance requirements.</li>
+<li>All required self-reviews.</li>
+<li>Demonstrated self-sufficiency.</li>
+<li>A 250–500 word statement covering readiness, growth, remaining weaknesses, and up to two self-sufficiency examples.</li>
+<li>Supporting evidence such as join/start date, Warcraft Logs, attendance-sheet screenshots, Raider Thread links, class resources, notes, spreadsheets, or relevant Discord links.</li>
+</ul>
+<h3 id="wrangler-drive-boss">Wrangler → Drive Boss</h3>
+<p>Minimum eligibility:</p>
+<ul>
+<li>One additional full season as a Wrangler, including CE and two post-CE reclears.</li>
+<li>Good standing and Wrangler maintenance.</li>
+<li>Leadership by example through preparation, consistency, and professionalism.</li>
+<li>Demonstrated contribution to teammates' development.</li>
+<li>A 250–500 word statement covering readiness, leadership through action, team contributions, growth, remaining weaknesses, and supporting evidence.</li>
+</ul>
+<h3 id="drive-boss-foreman">Drive Boss → Foreman</h3>
+<p>Foreman is not earned through a checklist or timeline. Leadership selects Foremen only when the guild needs additional officers, based on judgment, communication, reliability, trust, maturity, and long-term contribution.</p>
+<h3 id="timing-and-limits">Timing and limits</h3>
+<ul>
+<li>At the time of archiving, no promotions would be reviewed before <strong>October 2, 2026 at 3:00 PM</strong>.</li>
+<li>Requests are reviewed at seasonal milestones after CE, two reclears, maintenance, and the applicable checklist.</li>
+<li>Previous High Steakz seasons may count as transition credit at leadership's discretion; the same evidence requirements apply.</li>
+<li>A denied request normally cannot be resubmitted more than once per season.</li>
+<li>Leadership may initiate a promotion without an application or invite a player to apply.</li>
+</ul>
+<p>Completing a checklist establishes eligibility; it never guarantees promotion.</p>
+<h2 id="leadership-discretion">Leadership discretion</h2>
+<p>Leadership may modify, suspend, restrict, or remove requirements and privileges; add individual expectations; make exceptions; delay, deny, or revoke promotion; or demote, bench, reassign, or remove a player when needed to preserve the system, team, or guild.</p>
+<p>Good-faith questions are welcome. Attempts to exploit loopholes, manipulate records or people, artificially satisfy requirements, retaliate over feedback, or use privileges against the team may lead to lost privileges, denied promotion, demotion, lost roster priority, benching, Casual reassignment, or removal.</p>
+<p>Primary source: <a href="https://discord.com/channels/1329797944588894218/1528902743274688593" target="_blank" rel="noopener noreferrer">Leadership Discretion thread</a>.</p>
+<h2 id="discipline-and-demotion">Discipline and demotion</h2>
+<p>The standard ladder may be shortened, extended, repeated, or skipped based on severity:</p>
+<ol>
+<li><strong>Informal correction</strong> — clarify the unmet expectation and needed improvement.</li>
+<li><strong>Formal warning</strong> — document the concern, timeframe, consequences, and possible temporary restrictions.</li>
+<li><strong>Corrective action period</strong> — defined reviews, attendance, mechanic, character, coaching, conduct, or check-in requirements.</li>
+<li><strong>Tier demotion</strong> — lower role, privileges, and maintenance standard; promotion must be re-earned.</li>
+<li><strong>Removal from progression</strong> — reassignment to Casual, loss of Seasonal Raider benefits, optional-content participation by invitation.</li>
+<li><strong>Removal from guild</strong> — for severe/repeated misconduct, harassment, dishonesty, sabotage, abuse, retaliation, or fundamentally incompatible conduct.</li>
+</ol>
+<p>Severe cases can receive immediate loss of privileges, demotion, benching, Casual assignment, raid-team removal, or guild removal. Return to good standing depends on sustained improvement and restored trust, not merely completion of the original corrective action.</p>
+<p>Primary source: <a href="https://discord.com/channels/1329797944588894218/1528901005490524292" target="_blank" rel="noopener noreferrer">Discipline, Demotion &amp; Removal thread</a>.</p>
+<h2 id="key-faq-answers">Key FAQ answers</h2>
+<ul>
+<li>There are no traditional trials; new progression raiders are Cowhands.</li>
+<li>Rank reflects the whole contribution: preparation, reliability, attendance, performance, teamwork, improvement, leadership, longevity, and culture.</li>
+<li>Higher priority means “consider first,” not an automatic loot or roster outcome.</li>
+<li>A denied promotion is not automatically discipline.</li>
+<li>Ranks and privileges can be lost when their standards are no longer met.</li>
+<li>Drive Boss is the highest raider tier; becoming an officer is optional and need-based.</li>
+</ul>
+<p>See the <a href="https://discord.com/channels/1329797944588894218/1528900496226783282" target="_blank" rel="noopener noreferrer">full FAQ thread</a>, <a href="https://discord.com/channels/1329797944588894218/1528901923653156914" target="_blank" rel="noopener noreferrer">tier requirements</a>, and <a href="https://discord.com/channels/1329797944588894218/1528901346403680396" target="_blank" rel="noopener noreferrer">promotion process</a>.</p>
+      <p class="source-link"><a href="policies/seasonal-raider-system.md">View source Markdown</a></p>
+    </section>
+<section id="raider-expectations" class="wiki-section" data-title="Raider Expectations">
+      <h1 id="raider-expectations">Raider Expectations</h1>
+<p>Source: <a href="https://discord.com/channels/1329797944588894218/1329797946069352456" target="_blank" rel="noopener noreferrer">#raider-expectations</a>. Last relevant edits observed August 17, 2026.</p>
+<h2 id="attendance-and-punctuality">Attendance and punctuality</h2>
+<ul>
+<li>Respond to the team attendance bot within 24 hours of posting.</li>
+<li>Post absences, lateness, or tentative status in the appropriate attendance channel; private details may be sent to an officer, but a general attendance note is still required.</li>
+<li>Update tentative responses within 36 hours of raid or they count as absent.</li>
+<li>Be online and ready at least 15 minutes early.</li>
+<li>Be in the raid group on Main or Split at raid start, even on standby, so attendance can be recorded.</li>
+<li>Maintain at least 90% attendance.</li>
+</ul>
+<h3 id="benching">Benching</h3>
+<p>Benching is a strategic part of Mythic raiding, not inherently punishment. Composition, balanced playtime, performance, attitude, raid buffs, and other progression needs may drive the decision.</p>
+<p>Benched players receive attendance when they remain available, join at raid start, and can respond within two minutes. They may need to leave another activity immediately when called.</p>
+<p>For Totem Bearers, the first six weeks permit pugging only through content already cleared by the guild on Main and Split. After six weeks, Normal/Heroic may be pugged from Friday onward; Mythic pugging, especially on the guild lockout, requires Dillon's direct approval. Non-Main/non-Split alts are exempt.</p>
+<h2 id="communication-and-conduct">Communication and conduct</h2>
+<ul>
+<li>Join the correct team voice channel while raiding.</li>
+<li>Keep communication clear, respectful, and free of avoidable background noise.</li>
+<li>Use support tickets for questions and Raider Threads for raid/guild management. Do not whisper officers in game for management matters.</li>
+<li>Private real-life details may be DM'd, but the attendance channel or Raider Thread still needs a general note.</li>
+<li>Handle non-emergency strategy and feedback outside raid unless leadership starts the discussion.</li>
+<li>Be constructive, coachable, respectful, and drama-free. Individual mistakes may be used as team teaching examples.</li>
+<li>Only officers may ping raider roles; use optional social/housing roles for those announcements.</li>
+</ul>
+<h2 id="character-and-raid-preparation">Character and raid preparation</h2>
+<ul>
+<li>Keep Main fully optimized: gear, max-rank enchants/gems, embellishments, consumables, talents, and current class/role knowledge.</li>
+<li>Complete current Mythic+ and gearing prerequisites on Main and Split.</li>
+<li>Maintain a current weekly WoWAudit sim/wishlist; submit at least one hour before Tuesday raid.</li>
+<li>Bring personal consumables even when the guild may supply some during progression.</li>
+<li>Install and update required raid addons, including BigWigs, NSRT, and Method Raid Tools, and maintain a usable UI.</li>
+<li>Study every posted video, raid plan, boss-channel resource, macro, addon, and assignment before raid.</li>
+<li>Research role/spec details with class Discords, Warcraft Logs, lorrgs.io, Archon, and POV videos.</li>
+<li>Record preparation and self-review work in the Raider Thread.</li>
+</ul>
+<p>The weekday guide estimates <strong>16.25–27 hours per week</strong> during CE progression:</p>
+<ul>
+<li>Pre-raid preparation: 45–90 minutes.</li>
+<li>Scheduled raids: 10.5–14 hours.</li>
+<li>Mythic+: 45 minutes–5 hours.</li>
+<li>Log/VOD review: 3–4 hours.</li>
+<li>Sims and attendance: 15–30 minutes.</li>
+<li>Boss preparation: 30 minutes–2+ hours per boss.</li>
+</ul>
+<h2 id="raid-execution">Raid execution</h2>
+<ul>
+<li>Raid time is for execution, not first-time learning.</li>
+<li>Prioritize mechanics, assignments, target priority, and survivability over parses.</li>
+<li>Adapt quickly when strategy changes.</li>
+<li>Review logs and VODs regularly and seek help when needed.</li>
+</ul>
+<h2 id="weekday-roster-and-evaluation">Weekday roster and evaluation</h2>
+<p>The Season 2 plan targets roughly 26–29 Main progression spots. Deep-Mythic spots are communicated after splits, around weeks 6–7. Others may fill absences/reclears or be cut.</p>
+<p>Players are privately scored across seven dimensions:</p>
+<table>
+<thead>
+<tr>
+<th>Raid score</th>
+<th>Guild score</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Output, especially priority-target damage/healing</td>
+<td>Loyalty and alignment with guild goals</td>
+</tr>
+<tr>
+<td>Mechanics and willingness to take assignments</td>
+<td>Community participation and helpfulness</td>
+</tr>
+<tr>
+<td>Survivability and defensive/consumable use</td>
+<td>Attitude, coachability, communication, maturity</td>
+</tr>
+<tr>
+<td>Preparation and encounter knowledge</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2 id="team-identities-and-schedules">Team identities and schedules</h2>
+<h3 id="totem-bearers-weekdayhardcore">Totem Bearers — weekday/hardcore</h3>
+<ul>
+<li>Tuesday–Thursday, 7:00–10:30 PM Pacific / 10:00 PM–1:30 AM Eastern.</li>
+<li>Monday may be added for splits and end-tier progression.</li>
+<li>Hall-of-Fame aspirational: high accountability, low toxicity, mechanics first, transparent preparation, and raid-first gearing.</li>
+<li><a href="https://discord.com/channels/1329797944588894218/1329797946547376220" target="_blank" rel="noopener noreferrer">Team information</a></li>
+</ul>
+<h3 id="unbreakabull-weekendmythic">Unbreakabull — weekend/Mythic</h3>
+<ul>
+<li>Saturday–Sunday, 5:00–8:00 PM Pacific / 8:00–11:00 PM Eastern.</li>
+<li>CE-oriented while maintaining a close-knit, non-toxic environment.</li>
+<li><a href="https://discord.com/channels/1329797944588894218/1444223033773523039" target="_blank" rel="noopener noreferrer">Team information</a></li>
+</ul>
+<h2 id="season-2-onboarding">Season 2 onboarding</h2>
+<ul>
+<li><a href="https://youtu.be/lvnV-ri4qpo" target="_blank" rel="noopener noreferrer">High Steakz MNS2 101</a></li>
+<li><a href="https://www.youtube.com/watch?v=MYdDsTZAhZY" target="_blank" rel="noopener noreferrer">Loot and Raider Resources MNS2</a></li>
+<li>Cowhands' first self-reviews were announced as due August 31, 2026.</li>
+</ul>
+      <p class="source-link"><a href="policies/raider-expectations.md">View source Markdown</a></p>
+    </section>
+<section id="loot-policy" class="wiki-section" data-title="Loot Policy">
+      <h1 id="loot-policy">Loot Policy</h1>
+<p>Source: <a href="https://discord.com/channels/1329797944588894218/1329797947050823742" target="_blank" rel="noopener noreferrer">#guild-loot-policy</a>. Current seasonal tier ordering was edited July 20, 2026; roll instructions were edited August 12, 2026.</p>
+<h2 id="objective">Objective</h2>
+<p>Loot is distributed to improve guild progression through a structured council process. Fairness is evaluated at the team level rather than as equal personal distribution.</p>
+<h2 id="eligibility">Eligibility</h2>
+<p>Normally a player must:</p>
+<ul>
+<li>Maintain greater than 90% attendance.</li>
+<li>Complete recent Mythic+, item-level, and other prerequisites.</li>
+<li>Maintain current WoWAudit simulations.</li>
+<li>Have raided with the guild for at least two weeks.</li>
+<li>Be fully enchanted, gemmed, and embellished.</li>
+</ul>
+<p>Some conditions may be suspended during the first weeks of a season.</p>
+<h2 id="priority-framework">Priority framework</h2>
+<p>Council considers the following layers together:</p>
+<ol>
+<li><strong>Role and rank</strong>
+   - Progression specs over alt/off specs.
+   - <code>Foreman &gt; Drive Boss &gt; Wrangler &gt; Flex Spec / Mains &gt; Cowhand &gt; Offspecs &gt; non-raiding alts</code>.
+   - A recent award lowers a player's position within this tier by one.</li>
+<li><strong>Role importance</strong>
+   - DPS over tanks over healers for progression throughput.
+   - Main spec over approved Flex spec over Offspec.</li>
+<li><strong>Upgrade significance</strong>
+   - BiS over temporary upgrades, with simulation differences considered.</li>
+<li><strong>Special factors</strong>
+   - Leech usefulness, attitude, tier-set strength/completion, execution, mechanics, deaths, defensives, and priority-target performance.</li>
+</ol>
+<p>“Higher priority” means the player is considered first; it does not guarantee the item when team progression calls for another result.</p>
+<h2 id="council-and-discretion">Council and discretion</h2>
+<ul>
+<li>Team raiding officers and the Raid Leader form the council.</li>
+<li>Each has one vote; the Raid Leader receives the tie-breaking vote.</li>
+<li>Outcomes are public, but individual votes remain private to avoid pressure.</li>
+<li>Council may make progression-based exceptions.</li>
+<li>Loot drama, fraud, harassment, bribery, or attempted deals with council members or recipients can cause immediate raid dismissal and a disciplinary meeting.</li>
+</ul>
+<h2 id="roll-categories">Roll categories</h2>
+<p>Use the correct category and an accurate note:</p>
+<ol>
+<li><strong>Main Spec</strong> — meaningful main-spec upgrade; note <code>hero→myth</code>, <code>BIS</code>, <code>4-piece</code>, etc.</li>
+<li><strong>Flex Spec</strong> — only for designated maintained flex specs; name the spec and upgrade.</li>
+<li><strong>Minor Upgrade</strong> — small upgrade or tertiary-stat interest; explain it.</li>
+<li><strong>Offspec</strong> — non-team-supported offspec.</li>
+<li><strong>Transmog</strong> — appearance only; confirm it is actually needed.</li>
+<li><strong>Pass</strong> — no interest.</li>
+</ol>
+<p>If the wrong roll is selected, notify the Raid Leader immediately in voice and Discord DM.</p>
+<h2 id="after-an-award">After an award</h2>
+<ul>
+<li>Players may not trade awarded loot privately for gold, future swaps, favors, or any other reason.</li>
+<li>To decline after selection, ask council to change the response to Pass and revote. The recipient cannot choose the replacement.</li>
+<li>Deliberately bypassing council can lead to immediate raid dismissal and possible guild removal.</li>
+</ul>
+<h2 id="boes-guild-funding-and-consumables">BOEs, guild funding, and consumables</h2>
+<ul>
+<li>BOEs go to the guild bank and are sold by the guild.</li>
+<li>The looter receives 50% of the sale proceeds after sale.</li>
+<li>Useful current-expansion reagents and consumables are encouraged as deposits.</li>
+<li>Every raider remains responsible for personal flasks, food, oils/whetstones, health potions, damage potions, and other consumables. Guild provisioning is situational, generally for progression or morale.</li>
+</ul>
+      <p class="source-link"><a href="policies/loot-policy.md">View source Markdown</a></p>
+    </section>
+<section id="gearing-plan" class="wiki-section" data-title="Season 2 Gearing Plan">
+      <h1 id="midnight-season-2-gearing-plan">Midnight Season 2 Gearing Plan</h1>
+<p>Source: <a href="https://discord.com/channels/1329797944588894218/1517744769462177952" target="_blank" rel="noopener noreferrer">#s2-raid-resources</a>, captured August 18, 2026.</p>
+<blockquote>
+<p>This is a guild-authored plan, not timeless game documentation. Check current class Discord guidance before crafting or bonus rolling.</p>
+</blockquote>
+<h2 id="important-system-changes">Important system changes</h2>
+<ul>
+<li>Heroic raid vault slots provide 1/6 Mythic items.</li>
+<li>Mythic vault items are fully upgraded 6/6 Mythic, effectively avoiding 80 Myth crests of upgrading.</li>
+<li>Mythic final-two-boss items are Venomcursed 9/6 with important cantrip effects.</li>
+<li>Starting in Week 2, filling at least three vault boxes permits taking a bonus roll. A Heroic raid bonus roll yields a 1/6 Mythic item; a Mythic raid roll yields a 6/6 Mythic item.</li>
+<li>Regular weekly bonus-roll acquisition is expected to return in Week 8.</li>
+<li>Catalyzed set slots retain the source item's secondary stats and cantrip effects.</li>
+<li>The world boss is a flex raid, up to 25 on Mythic, with Mythic-difficulty items.</li>
+</ul>
+<h2 id="bonus-roll-decision-rules">Bonus-roll decision rules</h2>
+<ul>
+<li>Default: strongly consider taking a bonus roll from the vault each week.</li>
+<li>If the vault has no BiS item, only consider a 6/6 Mythic weapon when you lack one and are not planning to roll a weapon boss.</li>
+<li>A unique BiS M+ item may be worth taking despite being 1/6 Mythic.</li>
+<li>If a Mythic vault item is the only desired item from a boss, take it and stop rolling that boss.</li>
+<li>If multiple desired items are on the planned roll boss, consider taking the roll instead of a duplicate-prone vault item.</li>
+<li>Every raider should save a roll for the guild's first Mythic Coiled Altar kill; the source expects a 9/6 reward opportunity for the full raid.</li>
+<li>Ask Joey (Kulgrin/Bowda) in the Raider Thread when uncertain.</li>
+</ul>
+<h2 id="weekly-plan">Weekly plan</h2>
+<table>
+<thead>
+<tr>
+<th>Week</th>
+<th>Dates</th>
+<th>Guild plan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>Aug 11–17</td>
+<td>Fill three vault slots on as many characters as practical; complete the Vaults of Atal'Utek delve-map weekly; complete the Voidstorm renown/Crucible trinket work; earn both Sparks of Power.</td>
+</tr>
+<tr>
+<td>1</td>
+<td>Aug 18–24</td>
+<td>Short-term: craft a 1H weapon with Hunter's Ritual Stone and spend 80 Myth crests. Long-term: craft the first bracer embellishment and save the remaining crests. 2H users may hold sparks until Week 3. Before Mythic, bring four 3/6 Hero pieces to 6/6 and craft a 5/6 Myth embellishment.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Aug 25–31</td>
+<td>Bonus roll a high-value Mythic boss, or Heroic Ulatek for specs whose loot table warrants it. Upgrade one Mythic item to 6/6.</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Sep 1–7</td>
+<td>Short-term 2H path: craft the weapon if no Mythic weapon dropped. Efficiency path: roll a high-value Mythic boss and craft the second embellishment. Use the prepared “junk” character's crest conversion/achievement discount strategy.</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Sep 8–14</td>
+<td>Roll a high-value Mythic boss, or continue Heroic Ulatek where appropriate. Finish Hero-crest upgrades.</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Sep 15–21</td>
+<td>Continue the applicable high-value Mythic or Heroic Ulatek roll path and upgrade Mythic gear.</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Sep 22–28</td>
+<td>Continue bonus rolls and Mythic upgrades; the source projects roughly ten 6/6 Mythic pieces plus two crafted pieces.</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Sep 29–Oct 5</td>
+<td>High-value Mythic roll and remaining upgrades; projected twelve 6/6 Mythic pieces plus two crafts.</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Oct 6–12</td>
+<td>Multiple rolls become broadly available; projected thirteen 6/6 Mythic pieces plus two crafts.</td>
+</tr>
+</tbody>
+</table>
+<p>Champion-and-below crests may be spent freely beginning Week 1 under the source plan.</p>
+<h2 id="heroic-ulatek-roll-guidance">Heroic Ulatek roll guidance</h2>
+<p>The Discord list was marked “updated 8/10” and explicitly says to check class Discords:</p>
+<ul>
+<li><strong>Recommended:</strong> Priest; Restoration Druid; Balance Druid; Elemental/Restoration Shaman; Evoker; Mistweaver; Holy/Ret Paladin.</li>
+<li><strong>Conditional:</strong> Brewmaster/Windwalker (roll spec matters); Demon Hunter and Death Knight if Voracius Heart is good; Protection Warrior/Paladin and Guardian/Feral if their weapon/trinket table is BiS.</li>
+<li><strong>Generally skip in the archived list:</strong> Mage, Warlock, Devourer DH, Enhancement, Arms/Fury, Rogue, Hunter.</li>
+</ul>
+<p>Treat this as dated planning input rather than a permanent rule.</p>
+<h2 id="archived-pre-season-notes">Archived pre-season notes</h2>
+<ul>
+<li>Complete the live campaign required to enter Season 2 zones.</li>
+<li>Finish the Omnium Foil questline.</li>
+<li>Prepare a secondary “junk” character for vault slots and Week 3 crest-discount setup.</li>
+<li>The embellishment-slot advice in the source explicitly expired August 11; do not use it without current confirmation.</li>
+</ul>
+      <p class="source-link"><a href="season-2/gearing-plan.md">View source Markdown</a></p>
+    </section>
+<section id="resources" class="wiki-section" data-title="Season 2 Resources">
+      <h1 id="season-2-resource-library">Season 2 Resource Library</h1>
+<p>Sources: <a href="https://discord.com/channels/1329797944588894218/1517744769462177952" target="_blank" rel="noopener noreferrer">#s2-raid-resources</a> and <a href="https://discord.com/channels/1329797944588894218/1517745057749274674" target="_blank" rel="noopener noreferrer">#s2-ptr-testing</a>.</p>
+<h2 id="guild-material">Guild material</h2>
+<ul>
+<li><a href="https://youtu.be/lvnV-ri4qpo" target="_blank" rel="noopener noreferrer">High Steakz MNS2 101 onboarding</a></li>
+<li><a href="https://www.youtube.com/watch?v=MYdDsTZAhZY" target="_blank" rel="noopener noreferrer">Loot and Raider Resources MNS2</a></li>
+<li><a href="https://www.youtube.com/watch?v=6J9MIniE2fA" target="_blank" rel="noopener noreferrer">NSRT Season 2 update</a></li>
+<li><a href="https://docs.google.com/spreadsheets/d/1wLKpSGPrz64_1Nz8Gai9XNtCvS8aGoexNw06HNFAm0c/edit?usp=sharing" target="_blank" rel="noopener noreferrer">High Steakz PTR / Venomous Abyss strategy sheet</a></li>
+</ul>
+<h3 id="high-steakz-vta-study-sessions">High Steakz VTA study sessions</h3>
+<ul>
+<li><a href="https://youtu.be/qR4l-8LylO8" target="_blank" rel="noopener noreferrer">First three bosses</a></li>
+<li><a href="https://youtu.be/f94imCN7W0E" target="_blank" rel="noopener noreferrer">Middle three bosses</a></li>
+<li><a href="https://youtu.be/JSmX_L9GFXg" target="_blank" rel="noopener noreferrer">Last two bosses, world boss, and review</a></li>
+<li><a href="https://youtu.be/Vubf2_DNpsE" target="_blank" rel="noopener noreferrer">Tank study session</a></li>
+</ul>
+<h2 id="ptr-data">PTR data</h2>
+<ul>
+<li><a href="https://docs.google.com/spreadsheets/d/1HpszfQOHqDQj8gacsID5Wq7OP6ndpGXoD2PgIs_dGB8/edit?gid=2080022009#gid=2080022009" target="_blank" rel="noopener noreferrer">Midnight 12.1 PTR DPS logs</a></li>
+<li><a href="https://docs.google.com/spreadsheets/d/1MBadxaZWpwj7h_3HcOtteypK3WSgp6o9sUIqvTryju4/edit?gid=0#gid=0" target="_blank" rel="noopener noreferrer">Midnight 12.1 PTR healer logs</a></li>
+<li><a href="https://youtu.be/iTvUMfwY764" target="_blank" rel="noopener noreferrer">Petko early raid-log impressions</a></li>
+<li><a href="https://youtu.be/0q9YZQrCqSY" target="_blank" rel="noopener noreferrer">The Bench: 12.1 with Zorthas</a></li>
+</ul>
+<p>PTR logs and pre-release tuning are historical evidence, not current rankings.</p>
+<h2 id="external-raid-overviews">External raid overviews</h2>
+<ul>
+<li><a href="https://youtu.be/P-V2_kWBmP8" target="_blank" rel="noopener noreferrer">Tactyks tank tips</a></li>
+<li><a href="https://youtu.be/ktdXrfmJYZg" target="_blank" rel="noopener noreferrer">AutomaticJak healer tips</a></li>
+<li><a href="https://www.twitch.tv/videos/2849242880?t=0h29m55s" target="_blank" rel="noopener noreferrer">Consequence full raid and world-boss pre-tier overview</a></li>
+</ul>
+<h2 id="guide-channels-watched-by-the-guild">Guide channels watched by the guild</h2>
+<p>Raid:</p>
+<ul>
+<li><a href="https://www.youtube.com/@TaeheeSkillIssue/videos" target="_blank" rel="noopener noreferrer">Taehee Skill Issue</a></li>
+<li><a href="https://www.youtube.com/@anderdj1/videos" target="_blank" rel="noopener noreferrer">Andrew T / Treeaye</a></li>
+<li><a href="https://www.youtube.com/@ReadyCheckPull/videos" target="_blank" rel="noopener noreferrer">Ready Check Pull</a></li>
+<li><a href="https://www.youtube.com/@Tactyks/videos" target="_blank" rel="noopener noreferrer">Tactyks</a></li>
+<li><a href="https://www.youtube.com/@dratnos/videos" target="_blank" rel="noopener noreferrer">Dratnos</a></li>
+<li><a href="https://www.youtube.com/@Kalamazii/videos" target="_blank" rel="noopener noreferrer">Kalamazi</a></li>
+<li><a href="https://www.youtube.com/@whispyrRogue/videos" target="_blank" rel="noopener noreferrer">Whispyr</a></li>
+</ul>
+<p>Mythic+:</p>
+<ul>
+<li><a href="https://www.youtube.com/@TopicxYT/videos" target="_blank" rel="noopener noreferrer">Topicx</a></li>
+<li><a href="https://www.youtube.com/@dr-lok/videos" target="_blank" rel="noopener noreferrer">Dr. Lok</a></li>
+<li><a href="https://www.youtube.com/@AutomaticJak/videos" target="_blank" rel="noopener noreferrer">AutomaticJak</a></li>
+<li><a href="https://www.youtube.com/@Tactyks/videos" target="_blank" rel="noopener noreferrer">Tactyks</a></li>
+<li><a href="https://www.youtube.com/@YoDaEZ/videos" target="_blank" rel="noopener noreferrer">YoDa</a></li>
+<li><a href="https://www.youtube.com/@peettko/videos" target="_blank" rel="noopener noreferrer">Petko</a></li>
+</ul>
+<h2 id="loot-and-gearing-research">Loot and gearing research</h2>
+<ul>
+<li><a href="https://wow-loot-table.vercel.app/?r=dps&amp;a=plate&amp;s=str" target="_blank" rel="noopener noreferrer">WoW loot-table explorer</a></li>
+<li><a href="https://liquidarmory.com/loot-tables" target="_blank" rel="noopener noreferrer">Liquid Armory raid loot tables</a></li>
+<li><a href="https://www.reddit.com/user/Sairal/" target="_blank" rel="noopener noreferrer">Larias gearing-guide posts</a></li>
+<li><a href="https://www.reddit.com/user/SoccerJohng10/" target="_blank" rel="noopener noreferrer">Taehee boss-ability GIF sheet posts</a></li>
+</ul>
+      <p class="source-link"><a href="season-2/resources.md">View source Markdown</a></p>
+    </section>
+<section id="bosses" class="wiki-section" data-title="Venomous Abyss Bosses">
+      <h1 id="the-venomous-abyss-boss-index">The Venomous Abyss Boss Index</h1>
+<p>Captured August 18, 2026. The raid-order source material and guild spreadsheet are available in the <a href="#resources">resource library</a>.</p>
+<h2 id="nekzali">Nek'zali</h2>
+<ul>
+<li><a href="https://discord.com/channels/1329797944588894218/1517744932322807868" target="_blank" rel="noopener noreferrer">Discord channel</a></li>
+<li>No substantive text was visible during this archive pass. Check Discord and the guild strategy sheet for updates.</li>
+</ul>
+<h2 id="entombed-sentinels">Entombed Sentinels</h2>
+<p><a href="https://discord.com/channels/1329797944588894218/1517765795189625022" target="_blank" rel="noopener noreferrer">Discord channel</a> · <a href="https://raidstrats.gg/planner?view=254af040-c2c9-49ef-a760-a90f5be54030" target="_blank" rel="noopener noreferrer">Raidstrats planner</a> · <a href="https://www.youtube.com/watch?v=9mh8Rk2nI4Y" target="_blank" rel="noopener noreferrer">Treeaye guide</a> · <a href="https://youtu.be/5r3Fd1LllDU" target="_blank" rel="noopener noreferrer">Taehee review</a></p>
+<p>Wipe conditions:</p>
+<ul>
+<li>Venom Coagulation remains alive until its ticking damage overwhelms healing.</li>
+<li>Too few players soak Unstable Miasma.</li>
+<li>Tanks fail to trade Mark of Acid/Blood correctly.</li>
+<li>Bloodvenom Injection expires before the tank moves out, placing a bad puddle.</li>
+<li>Blighted Blood exhausts the available clean floor.</li>
+</ul>
+<h2 id="the-lost-explorers">The Lost Explorers</h2>
+<p><a href="https://discord.com/channels/1329797944588894218/1517765949170913290" target="_blank" rel="noopener noreferrer">Discord channel</a> · <a href="https://raidstrats.gg/planner?view=970acb10-4b60-46a0-8666-74f44a07fb96" target="_blank" rel="noopener noreferrer">Raidstrats planner</a> · <a href="https://youtu.be/JvjRg6WPoBY" target="_blank" rel="noopener noreferrer">Treeaye guide</a> · <a href="https://youtu.be/zslrAXfXGKY" target="_blank" rel="noopener noreferrer">Taehee review</a></p>
+<p>Wipe conditions:</p>
+<ul>
+<li>A fish is not fed before Mor'zahi reaches 100 energy and casts Empowered Ascension.</li>
+<li>Explosive Surprise is not moved out, leaving no Bouncy Mushroom for the blast wave.</li>
+<li>Too many mushrooms are consumed early.</li>
+<li>Mighty Thud is stacked or spread incorrectly.</li>
+<li>Frostfire Volley causes an Elemental Explosion through poor spacing.</li>
+</ul>
+<h2 id="vashnik">Vashnik</h2>
+<ul>
+<li><a href="https://discord.com/channels/1329797944588894218/1517765860247474297" target="_blank" rel="noopener noreferrer">Discord channel</a></li>
+<li>No substantive text was visible during this archive pass. Check Discord and the guild strategy sheet for updates.</li>
+</ul>
+<h2 id="sszorak">Sszorak</h2>
+<p><a href="https://discord.com/channels/1329797944588894218/1517766006947184691" target="_blank" rel="noopener noreferrer">Discord channel</a> · <a href="https://raidstrats.gg/planner?view=e7e14bdb-1f84-41e4-9f2e-7f53da25a86b" target="_blank" rel="noopener noreferrer">Raidstrats planner</a> · <a href="https://www.youtube.com/watch?v=2iJ37dO1vZk" target="_blank" rel="noopener noreferrer">Treeaye guide</a> · <a href="https://youtu.be/Fq7tOz3FCRg" target="_blank" rel="noopener noreferrer">Taehee review</a></p>
+<p>Wipe conditions:</p>
+<ul>
+<li>Viscous Cysts are placed so the Maelstrom throws the raid the wrong direction.</li>
+<li>A Cyst is popped early or accidentally during the main phase.</li>
+<li>Ravage is aimed at the raid.</li>
+<li>Mutilate targets the same group twice.</li>
+<li>Tanks mistime an Apex Predator swap.</li>
+</ul>
+<h2 id="the-twin-fangs">The Twin Fangs</h2>
+<p><a href="https://discord.com/channels/1329797944588894218/1517766062056407101" target="_blank" rel="noopener noreferrer">Discord channel</a> · <a href="https://raidstrats.gg/planner?view=26ec82b8-2f66-4456-b321-91462fd49894" target="_blank" rel="noopener noreferrer">Raidstrats planner</a> · <a href="https://www.youtube.com/watch?v=1x2-jQFSVz4" target="_blank" rel="noopener noreferrer">Treeaye guide</a> · <a href="https://www.youtube.com/watch?v=mefiY-QN8R4" target="_blank" rel="noopener noreferrer">Taehee review</a></p>
+<p>Wipe conditions:</p>
+<ul>
+<li>Corrosive Spit cleaves multiple players and spreads Eternal Venom.</li>
+<li>Venomous Emergence adds die too slowly.</li>
+<li>Tanks miss Stone Breaker soaks.</li>
+<li>Players misread the direction of Vile Flood.</li>
+</ul>
+<h2 id="the-coiled-altar">The Coiled Altar</h2>
+<p><a href="https://discord.com/channels/1329797944588894218/1517769493072318544" target="_blank" rel="noopener noreferrer">Discord channel</a> · <a href="https://raidstrats.gg/planner?view=46b9927c-a966-49a3-a0dc-4a3105f15355" target="_blank" rel="noopener noreferrer">Raidstrats planner</a> · <a href="https://youtu.be/0R9lro6VokE" target="_blank" rel="noopener noreferrer">Treeaye guide</a> · <a href="https://youtu.be/Mcq_TJr52L8" target="_blank" rel="noopener noreferrer">Taehee review</a></p>
+<p>Wipe conditions:</p>
+<ul>
+<li>Spiritcackle completes and fears the raid.</li>
+<li>Unnerving Fixation reaches its target, reapplies Dreadmarch, and adds ghosts.</li>
+<li>Gloombomb is not moved out, damaging the raid and scattering Gravebound targets.</li>
+<li>Veil of Twilight is not broken before Eternal Nightfall.</li>
+<li>Coalesced Venoms remain alive when Zul'jan dies.</li>
+<li>Fewer than five players soak Guillotine.</li>
+<li>Intermission adds reach and heal the bosses.</li>
+</ul>
+<p>Gearing note: the guild plan says every raider should save a bonus roll for the first Mythic Coiled Altar kill.</p>
+<h2 id="ulatek">Ula'tek</h2>
+<p><a href="https://discord.com/channels/1329797944588894218/1517769549271793704" target="_blank" rel="noopener noreferrer">Discord channel</a> · <a href="https://youtu.be/1N_KdT5aY0Y" target="_blank" rel="noopener noreferrer">Treeaye guide</a></p>
+<p>The channel currently contains a preliminary comparison to an Alleria-style platform fight and the guide above. Detailed guild wipe conditions/planner were not visible during this pass.</p>
+<h2 id="world-boss">World boss</h2>
+<ul>
+<li><a href="https://discord.com/channels/1329797944588894218/1532565117424898178" target="_blank" rel="noopener noreferrer">Discord channel</a></li>
+<li>No substantive text was visible during this archive pass. The guild's <a href="https://youtu.be/JSmX_L9GFXg" target="_blank" rel="noopener noreferrer">last-two/world-boss study VOD</a> is the best archived starting point.</li>
+</ul>
+      <p class="source-link"><a href="season-2/bosses.md">View source Markdown</a></p>
+    </section>
+    </main>
+  </div>
+  <script>
+    const search = document.querySelector('#search');
+    const sections = [...document.querySelectorAll('.wiki-section')];
+    const links = [...document.querySelectorAll('nav a')];
+    const empty = document.querySelector('#empty');
+
+    search.addEventListener('input', () => {
+      const query = search.value.trim().toLowerCase();
+      let visible = 0;
+      for (const section of sections) {
+        const match = !query || section.textContent.toLowerCase().includes(query);
+        section.hidden = !match;
+        if (match) visible++;
+      }
+      empty.style.display = visible ? 'none' : 'block';
+    });
+
+    const observer = new IntersectionObserver(entries => {
+      const visible = entries.filter(entry => entry.isIntersecting).sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+      if (!visible) return;
+      links.forEach(link => link.classList.toggle('active', link.dataset.section === visible.target.id));
+    }, { rootMargin: '-15% 0px -70% 0px', threshold: [0, .2, .6] });
+    sections.forEach(section => observer.observe(section));
+  </script>
+</body>
+</html>
